@@ -1,0 +1,52 @@
+#!/bin/bash
+#SBATCH --partition=sapphire
+#SBATCH --job-name=cucumber_00
+#SBATCH --account="punim2712"
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=32G
+#SBATCH --time=0-00:20:00
+#SBATCH --output=logsn00/bslurm-%A.out
+#SBATCH --error=logsn00/bslurm-%A.err
+#SBATCH --mail-user=bahmant@unimelb.edu.au
+##SBATCH --mail-type=BEGIN
+##SBATCH --mail-type=END
+#SBATCH --mail-type=FAIL
+
+start=$SECONDS
+
+
+
+BASE="/home/tahayori/Desktop/punim2712/P4S/Cucumber"
+BASE_B="/home/tahayori/Desktop/punim2712/P4S/Barley"
+INP="${BASE_B}/1.7.97/"
+CODE_DIR="${BASE}/codes/"
+#RESULTS_DIR="${BASE}/Results/00"
+RESULTS_DIR="${BASE_B}/nifti"
+SCRIPT="${CODE_DIR}/p00_rename_nifti_sidecars.py"
+
+
+mkdir -p "${RESULTS_DIR}"
+cd "${RESULTS_DIR}" || exit 1
+
+cmd="python3 ${SCRIPT} \
+     --top ${INP} \
+     --out ${RESULTS_DIR} \
+     --subject barley \
+     --bids-dirs \
+     "
+echo "${cmd}"
+eval "${cmd}"
+
+end=$SECONDS
+duration=$(( end-start ))
+
+my-job-stats -a -n -s
+
+printf '************************\n'
+
+hrs=$(( duration/3600 ))
+mins=$(( (duration-hrs*3600)/60 ))
+secs=$(( duration-hrs*3600-mins*60 ))
+
+printf 'The audit script took approximately %02d:%02d:%02d (hh:mm:ss).\n' $hrs $mins $secs

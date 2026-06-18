@@ -1,0 +1,32 @@
+python3 /home/tahayori/Desktop/punim2712/P4S/Cucumber/codes//p00_rename_nifti_sidecars.py      --top /home/tahayori/Desktop/punim2712/P4S/Barley/1.7.97/      --out /home/tahayori/Desktop/punim2712/P4S/Barley/nifti      --subject barley      --bids-dirs      
+Done: 49 pairs copied; 0 NIfTI files skipped.
+Log: /data/gpfs/projects/punim2712/P4S/Barley/nifti/rename_log.tsv
+Summary: /data/gpfs/projects/punim2712/P4S/Barley/nifti/rename_summary.txt
+Job ID           : 26261070
+Cluster          : spartan
+User/Project     : tahayori/punim2712
+Nodes            : 1
+Wall-clock time  : 00:16:11 / 00:20:00
+
+Displaying overall resources usage from 2026-06-18 14:21:58 to 2026-06-18 14:38:09:
+
+NODE            CPU#        TOT%   ( USR   / SYS   / WIO   / IDLE  ) 
+
+spartan-bm162 : 
+                CPU# 1    : 98.4   (  97.7 /   0.8 /   0.0 /   1.6 ) 
+                CPU# 2    : 1.0    (   0.5 /   0.5 /   0.0 /  99.0 ) 
+                CPU# 3    : 0.6    (   0.3 /   0.3 /   0.0 /  99.4 ) 
+                CPU# 4    : 0.5    (   0.3 /   0.2 /   0.0 /  99.5 ) 
+
+
+Allocated CPUs            : 4    
+  CPUs with usage <25%    : 3    
+  CPUs with usage <50%    : 0    
+  CPUs with usage >50%    : 1    
+
+Memory used (RAM)         : 0.1%  [45MB of 34360MB]
+
+--------------------------------------------
+
+************************
+The audit script took approximately 00:16:06 (hh:mm:ss).
